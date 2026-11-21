@@ -1,4 +1,4 @@
-# Begin.py
+# DoZero.py
 
 Interpretador da linguagem educacional **Begin.py**, desenvolvido para a disciplina **Projeto e Implementação de Compiladores (G00274.1)** — Ciência da Computação, UNASP-SP (2026/2).
 
