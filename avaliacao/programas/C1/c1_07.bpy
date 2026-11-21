@@ -1,0 +1,3 @@
+velocidade = 80
+se velcidade maior que 60:
+    mostrar "Multa"

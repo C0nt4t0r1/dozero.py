@@ -1,0 +1,5 @@
+n = 5
+enquanto n maior que 0:
+    ultimo_n = n
+    n = n - 1
+mostrar ultimo_n

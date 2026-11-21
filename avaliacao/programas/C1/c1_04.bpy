@@ -1,0 +1,4 @@
+altura = 1.75
+peso = 70
+imc = pes / (altura * altura)
+mostrar imc

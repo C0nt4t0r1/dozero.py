@@ -1,0 +1,5 @@
+x = 0
+enquanto x menor que 3:
+    valor = x * 2
+    x = x + 1
+mostrar valor

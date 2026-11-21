@@ -1,0 +1,2 @@
+contador = contador + 1
+mostrar contador

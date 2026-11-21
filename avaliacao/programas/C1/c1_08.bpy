@@ -1,0 +1,3 @@
+valor_total = 100
+desconto = valor_totl * 0.05
+mostrar desconto

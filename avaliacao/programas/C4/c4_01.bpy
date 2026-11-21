@@ -1,0 +1,4 @@
+idade = 20
+se idade maior que 17:
+    situacao = "Adulto"
+mostrar situacao

@@ -1,0 +1,6 @@
+nota = 8
+se nota maior ou igual a 7:
+    situacao = "Aprovado"
+senão:
+    situacao = "Reprovado"
+mostrar situacao

@@ -1,0 +1,4 @@
+n = 0
+repetir n vezes:
+    valor = 42
+mostrar valor

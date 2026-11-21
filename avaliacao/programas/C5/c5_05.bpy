@@ -1,0 +1,4 @@
+contador = 0
+enquanto contador menor que 3:
+    mostrar contador
+    contador = contador + 1

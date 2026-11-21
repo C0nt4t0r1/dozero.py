@@ -1,0 +1,6 @@
+i = 0
+repetir 3 vezes:
+    se i diferente de 0:
+        mostrar ultimo
+    ultimo = i * 10
+    i = i + 1

@@ -1,0 +1,8 @@
+x = 10
+se x maior que 5:
+    res = 1
+senão se x igual a 5:
+    res = 2
+senão:
+    res = 3
+mostrar res

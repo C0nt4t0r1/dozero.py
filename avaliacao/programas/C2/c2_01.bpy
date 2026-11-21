@@ -1,0 +1,2 @@
+soma = soma + 10
+mostrar soma

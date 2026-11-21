@@ -1,0 +1,11 @@
+total = 0
+quantidade = 0
+mostrar "Digite o valor do produto (0 para encerrar):"
+ler preco
+enquanto preco maior que 0:
+    total = total + preco
+    quantidade = quantidade + 1
+    mostrar "Próximo produto (0 para encerrar):"
+    ler preco
+mostrar "Itens passados:", quantidade
+mostrar "Total da compra: R$", total

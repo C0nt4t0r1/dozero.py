@@ -1,0 +1,3 @@
+idade = 20
+se idad maior que 17:
+    mostrar "Maior de idade"

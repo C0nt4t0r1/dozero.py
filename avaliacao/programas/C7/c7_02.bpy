@@ -1,0 +1,3 @@
+repetir 3 vezes:
+    mensagem = "Executado"
+mostrar mensagem

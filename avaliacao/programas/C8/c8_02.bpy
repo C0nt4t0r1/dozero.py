@@ -1,0 +1,5 @@
+tentativas = 1
+enquanto tentativas igual a 1:
+    achou = verdadeiro
+    tentativas = 2
+mostrar achou

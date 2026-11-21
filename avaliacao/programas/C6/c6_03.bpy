@@ -1,0 +1,7 @@
+passo = 1
+enquanto passo menor que 4:
+    se passo igual a 3:
+        mostrar y
+    se passo igual a 2:
+        y = passo + 5
+    passo = passo + 1

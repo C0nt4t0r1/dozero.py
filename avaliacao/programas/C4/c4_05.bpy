@@ -1,0 +1,6 @@
+nota = 4
+se nota maior que 7:
+    status = "Aprovado"
+senão se nota maior que 5:
+    status = "Recuperação"
+mostrar status

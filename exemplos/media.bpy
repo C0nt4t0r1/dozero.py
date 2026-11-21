@@ -1,0 +1,18 @@
+# Calculadora de média: lê 3 notas e diz a situação
+mostrar "Bem-vindo à calculadora de médias!"
+soma = 0
+repetir 3 vezes:
+    mostrar "Digite uma nota de 0 a 10:"
+    ler nota
+    enquanto nota menor que 0 ou nota maior que 10:
+        mostrar "Nota inválida. Digite um valor entre 0 e 10:"
+        ler nota
+    soma = soma + nota
+média = soma / 3
+mostrar "Sua média é", média
+se média maior ou igual a 7:
+    mostrar "Situação: aprovado!"
+senão se média maior ou igual a 5:
+    mostrar "Situação: recuperação."
+senão:
+    mostrar "Situação: reprovado."

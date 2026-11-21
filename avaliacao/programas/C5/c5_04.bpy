@@ -1,0 +1,3 @@
+logado = verdadeiro
+se logado e não falso:
+    mostrar "Acesso liberado"

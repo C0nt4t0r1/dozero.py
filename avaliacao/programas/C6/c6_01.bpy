@@ -1,0 +1,6 @@
+x = 0
+enquanto x menor que 3:
+    se x maior que 0:
+        mostrar anterior
+    anterior = x
+    x = x + 1

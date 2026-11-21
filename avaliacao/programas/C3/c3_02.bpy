@@ -1,0 +1,3 @@
+dobro = numero * 2
+ler numero
+mostrar dobro

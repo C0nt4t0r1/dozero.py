@@ -1,0 +1,7 @@
+mostrar "Digite um número para ver a tabuada:"
+ler numero
+contador = 1
+repetir 10 vezes:
+    resultado = numero * contador
+    mostrar numero, "x", contador, "=", resultado
+    contador = contador + 1

@@ -1,0 +1,2 @@
+produto = produto * 2
+mostrar produto

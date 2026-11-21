@@ -1,0 +1,4 @@
+x = -10
+se x menor que 0:
+    x = -x
+mostrar x

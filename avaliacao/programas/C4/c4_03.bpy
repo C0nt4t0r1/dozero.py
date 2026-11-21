@@ -1,0 +1,4 @@
+ativo = falso
+enquanto ativo:
+    mensagem = "Rodou"
+mostrar mensagem

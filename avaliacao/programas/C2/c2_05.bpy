@@ -1,0 +1,4 @@
+x = 1
+enquanto x menor que 4:
+    acumulador = acumulador + x
+    x = x + 1

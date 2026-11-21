@@ -1,0 +1,3 @@
+repetir 3 vezes:
+    total = total + 5
+mostrar total

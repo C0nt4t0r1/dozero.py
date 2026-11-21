@@ -1,0 +1,4 @@
+soma = 0
+repetir 4 vezes:
+    soma = soma + 2
+mostrar soma

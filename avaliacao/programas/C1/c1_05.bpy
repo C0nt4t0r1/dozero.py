@@ -1,0 +1,3 @@
+contador = 0
+enquanto contdor menor que 5:
+    contador = contador + 1
