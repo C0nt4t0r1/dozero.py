@@ -99,3 +99,15 @@ def test_analise_invalida_e_recusada():
     with pytest.raises(SystemExit) as exc:
         main(["qualquer.bpy", "--analise", "xyz"])
     assert exc.value.code == 2
+
+
+def test_caminho_que_e_pasta_e_recusado(tmp_path, capsys):
+    assert main([str(tmp_path)]) == 1
+    assert "não é um arquivo" in capsys.readouterr().err
+
+
+def test_arquivo_fora_de_utf8_mostra_mensagem_amigavel(tmp_path, capsys):
+    arquivo = tmp_path / "latin1.bpy"
+    arquivo.write_bytes('mostrar "ação"\n'.encode("latin-1"))
+    assert main([str(arquivo)]) == 1
+    assert "UTF-8" in capsys.readouterr().err

@@ -27,8 +27,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not caminho.exists():
         print(f"Arquivo não encontrado: {caminho}", file=sys.stderr)
         return 1
+    if not caminho.is_file():
+        print(f"O caminho informado não é um arquivo: {caminho}", file=sys.stderr)
+        return 1
 
-    codigo = ler_fonte(caminho)
+    try:
+        codigo = ler_fonte(caminho)
+    except UnicodeDecodeError:
+        print(
+            f"Não foi possível ler {caminho.name}: o arquivo precisa estar salvo em UTF-8.",
+            file=sys.stderr,
+        )
+        return 1
     try:
         programa = parsear(codigo, caminho.name)
         if args.arvore:
