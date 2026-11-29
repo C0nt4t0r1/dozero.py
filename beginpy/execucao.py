@@ -1,3 +1,10 @@
+"""Executor do Begin.py: percorre a árvore sintática e executa cada comando.
+
+O executor só roda depois que a análise semântica não encontrou erros.
+Erros que só aparecem com os valores reais (tipos incompatíveis, divisão
+por zero, laço infinito) são reportados aqui, na fase "Execução".
+"""
+
 import operator
 import re
 from typing import Any, Callable, Dict, List
@@ -8,9 +15,12 @@ from .arvore import (
 )
 from .erros import Relator
 
+# Proteção contra laços "enquanto" que nunca terminam.
 LIMITE_ITERACOES = 100_000
+# Evita mostrar ruído de ponto flutuante, como 0.30000000000000004.
 CASAS_DECIMAIS_EXIBIDAS = 10
 
+# Aceita números digitados com ponto ou vírgula decimal (ex.: 7,5 ou 7.5).
 REGEX_NUMERO_DIGITADO = re.compile(r"[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)")
 
 # Valores em tempo de execução: float (número), str (texto) e bool (lógico).
@@ -32,6 +42,7 @@ OPERACOES = {**OPERACOES_ARITMETICAS, **COMPARACOES_DE_ORDEM}
 
 
 def formatar_valor(valor: Any) -> str:
+    """Converte um valor para o texto mostrado ao aluno (ex.: 8.0 vira "8")."""
     if isinstance(valor, bool):
         return "verdadeiro" if valor else "falso"
     if isinstance(valor, float):
@@ -41,6 +52,12 @@ def formatar_valor(valor: Any) -> str:
 
 
 class Executor:
+    """Interpreta um Programa já validado.
+
+    ler_linha e escrever podem ser trocados nos testes, para simular o
+    teclado e capturar a saída sem usar o terminal.
+    """
+
     def __init__(
         self,
         arquivo: str = "<entrada>",
@@ -53,6 +70,7 @@ class Executor:
         self.memoria: Dict[str, Any] = {}
 
     def executar(self, programa: Programa) -> None:
+        """Executa todos os comandos do programa, em ordem."""
         self._bloco(programa.comandos)
 
     def _bloco(self, comandos: List[NoAST]) -> None:
@@ -60,6 +78,7 @@ class Executor:
             self._comando(cmd)
 
     def _comando(self, cmd: NoAST) -> None:
+        """Executa um único comando, de acordo com o tipo do nó."""
         if isinstance(cmd, Mostrar):
             self.escrever(" ".join(formatar_valor(self._avaliar(e)) for e in cmd.expressoes))
 
@@ -104,6 +123,7 @@ class Executor:
                 self._bloco(cmd.bloco)
 
     def _logico(self, no: NoAST) -> bool:
+        """Avalia uma condição e exige que o resultado seja verdadeiro ou falso."""
         valor = self._avaliar(no)
         if not isinstance(valor, bool):
             raise self.erro.em(
@@ -114,6 +134,7 @@ class Executor:
         return valor
 
     def _avaliar(self, no: NoAST) -> Any:
+        """Calcula o valor de uma expressão."""
         if isinstance(no, (Numero, Texto, Logico)):
             return no.valor
         if isinstance(no, Nome):
@@ -143,6 +164,12 @@ class Executor:
         return not valor if no.operador == "não" else -valor
 
     def _binaria(self, no: Binaria) -> Any:
+        """Avalia operações com dois operandos.
+
+        "e" e "ou" usam curto-circuito: o lado direito só é avaliado se for
+        necessário. "igual a" e "diferente de" aceitam tipos diferentes;
+        as demais operações exigem dois números.
+        """
         operador = no.operador
         if operador in ("e", "ou"):
             esquerda = self._logico(no.esquerda)
