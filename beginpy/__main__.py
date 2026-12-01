@@ -21,6 +21,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         default="ad",
         help="Análise semântica: ot (Ordem do Texto) ou ad (Atribuição Definida, padrão)",
     )
+    parser.add_argument(
+        "--verificar",
+        action="store_true",
+        help="Só verifica o programa (sintaxe e análise semântica), sem executá-lo",
+    )
     args = parser.parse_args(argv)
 
     caminho = Path(args.arquivo)
@@ -50,6 +55,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         if erros:
             return 1
 
+        if args.verificar:
+            print("Nenhum erro encontrado.")
+            return 0
+
         Executor(arquivo=caminho.name).executar(programa)
         return 0
     except ErroBeginPy as erro:
@@ -58,6 +67,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     except EOFError:
         print("A entrada terminou antes de o programa pedir um valor.", file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        # Ctrl+C durante um "ler" ou um laço longo: sai sem mostrar o traceback.
+        print("\nExecução interrompida pelo usuário.", file=sys.stderr)
+        return 130
 
 
 if __name__ == "__main__":
